@@ -1,6 +1,6 @@
 class Perk < ApplicationRecord
+  class OutOfStockError < StandardError; end
   has_many :redemptions
-
   validates :name, presence: true
 
   def in_stock?
@@ -8,7 +8,7 @@ class Perk < ApplicationRecord
   end
 
   def decrease_stock!
-    raise "Out of stock" if stock <= 0
+    raise OutOfStockError, "Out of stock" if stock <= 0
     decrement!(:stock)
   end
 end

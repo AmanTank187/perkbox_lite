@@ -3,22 +3,17 @@ class RedemptionsController < ApplicationController
     user = User.find(params["user_id"])
     perk = Perk.find(redemption_params["perk_id"])
 
-    redemption = Redemption.create!(user: user, perk: perk)
-    user.spend_points!(perk.cost.to_i)
-    perk.decrease_stock!
-
-    if perk.cost.to_i > 1000
-        AdminMailer.big_redemption_alert(self).deliver_now
-    end
+    redemption = RedeemPerk.call(user, perk)
 
     render json: {
       ok: true,
       redemption_id: redemption.id,
-      points_balance: user.points_balance,
-      perk_stock: perk.stock
+      points_balance: user.reload.points_balance,
+      perk_stock: perk.reload.stock
     }, status: :created
-  rescue => e
-    render json: { error: e.message }, status: 500
+
+    rescue Perk::OutOfStockError => e
+      render json: { error: e.message }, status: :unprocessable_entity
   end
 
   def index
