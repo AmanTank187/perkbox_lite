@@ -3,13 +3,13 @@ class RedemptionsController < ApplicationController
     user = User.find(params[:user_id])
     perk = Perk.find(params[:perk_id])
 
-    if perk.stock.to_i <= 0
-      render json: { error: "out of stock" }, status: 422 and return
-    end
+    # if perk.stock.to_i <= 0
+    #   render json: { error: "out of stock" }, status: 422 and return
+    # end
 
-    if user.points_balance.to_i < perk.cost.to_i
-      render json: { error: "not enough points" }, status: 422 and return
-    end
+    # if user.points_balance.to_i < perk.cost.to_i
+    #   render json: { error: "not enough points" }, status: 422 and return
+    # end
 
     redemption = Redemption.create!(user: user, perk: perk)
 
