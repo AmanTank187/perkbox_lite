@@ -1,3 +1,5 @@
+require 'rails_helper'
+
 RSpec.describe Redemption do
   it "reduces user points and perk stock" do
     user = User.create!(email: "A@B.COM", points_balance: 100)

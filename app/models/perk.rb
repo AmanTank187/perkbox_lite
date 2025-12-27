@@ -8,7 +8,7 @@ class Perk < ApplicationRecord
   end
 
   def decrease_stock!
-    self.stock = stock.to_i - 1
-    save!
+    raise "Out of stock" if stock <= 0
+    decrement!(:stock)
   end
 end
