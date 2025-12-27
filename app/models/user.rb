@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  class InsufficientPointsError < StandardError; end
   has_many :redemptions
   has_many :perks, through: :redemptions
 
@@ -9,12 +10,11 @@ class User < ApplicationRecord
   end
 
   def spend_points!(amount)
-    self.points_balance = (points_balance || 0) - amount
-    save!
+    raise InsufficientPointsError, "Insufficient points" if points_balance < amount
+    decrement!(:points_balance, amount)
   end
 
   def add_points!(amount)
-    self.points_balance = (points_balance || 0) + amount
-    save!
+    increment!(:points_balance, amount)
   end
 end
