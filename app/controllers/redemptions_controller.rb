@@ -1,7 +1,7 @@
 class RedemptionsController < ApplicationController
   def create
-    user = User.find(params[:user_id])
-    perk = Perk.find(params[:perk_id])
+    user = User.find(params["user_id"])
+    perk = Perk.find(redemption_params["perk_id"])
 
     redemption = Redemption.create!(user: user, perk: perk)
     user.spend_points!(perk.cost.to_i)
@@ -33,5 +33,11 @@ class RedemptionsController < ApplicationController
         redeemed_at: r.created_at
       }
     }
+  end
+
+  private
+
+  def redemption_params
+    params.permit(:perk_id)
   end
 end
