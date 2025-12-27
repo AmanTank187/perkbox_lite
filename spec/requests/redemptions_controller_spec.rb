@@ -18,5 +18,13 @@ RSpec.describe "Redemptions", type: :request do
         body = JSON.parse(response.body)
         expect(body["error"]).to eq("Out of stock")
       end
+
+      it "returns message that user has insufficient points" do
+        user = User.create!(email: "A@B.COM", points_balance: 20)
+        perk = Perk.create!(name: "Coffee", cost: 30, stock: 0)
+        post user_redemptions_path(user), params: { perk_id: perk.id }, as: :json
+        body = JSON.parse(response.body)
+        expect(body["error"]).to eq("Insufficient points")
+      end
     end
 end
