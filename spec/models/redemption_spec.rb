@@ -10,8 +10,6 @@ RSpec.describe Redemption do
       Redemption.create(user: user, perk: perk)
       Redemption.create(user: user, perk: perk2)
 
-      debugger
-
       expect(Redemption.total_cost_for_user(user)).to eq(80)
     end
   end

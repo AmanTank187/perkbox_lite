@@ -18,7 +18,7 @@ class RedemptionsController < ApplicationController
 
   def index
     user = User.find(params[:user_id])
-    redemptions = user.redemptions.order("created_at desc")
+    redemptions = user.redemptions.includes(:perk).order("redemptions.created_at DESC")
 
     render json: redemptions.map { |r|
       {
